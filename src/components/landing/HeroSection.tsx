@@ -2,8 +2,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FloatingIcon } from "./FloatingIcon";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
-import { useState } from "react";
-import { ProductDemo } from "@/components/ProductDemo";
 import {
   ArrowRight,
   Pill,
@@ -11,12 +9,10 @@ import {
   Truck,
   ShieldCheck,
   BarChart3,
-  Users,
-  Play
+  Users
 } from "lucide-react";
 
 export const HeroSection = () => {
-  const [showDemo, setShowDemo] = useState(false);
 
   return (
     <section className="relative min-h-[60vh] md:min-h-[75vh] flex items-center justify-center overflow-hidden hero-gradient">
@@ -85,15 +81,6 @@ export const HeroSection = () => {
               Start Free Trial
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-base px-8 h-12 group border-2 hover:bg-primary hover:text-primary-foreground hover:border-primary"
-              onClick={() => setShowDemo(true)}
-            >
-              <Play className="mr-2 w-4 h-4 group-hover:scale-110 transition-transform" />
-              Watch Demo
-            </Button>
           </motion.div>
 
           {/* Stats with Animated Counters */}
@@ -132,9 +119,6 @@ export const HeroSection = () => {
 
       {/* Bottom gradient fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
-
-      {/* Product Demo Modal */}
-      {showDemo && <ProductDemo onClose={() => setShowDemo(false)} />}
     </section>
   );
 };
